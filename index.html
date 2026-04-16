@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Солонгос хэл сурах тоглоом</title>
+    <link rel="stylesheet" href="./index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- АВИА ДУГААР: ДЭЛГЭЦ 0 - ҮНДСЭН МЭНЮ -->
+        <section id="main-menu" class="screen active">
+            <div class="glass-panel text-center">
+                <h1 class="logo-title">KOR<span class="highlight">PLAY</span></h1>
+                <p class="subtitle">Тоглож байхдаа Солонгос хэл сурцгаая!</p>
+                <div class="menu-options">
+                    <button class="btn btn-primary" onclick="app.startGame(1)">
+                        <span class="btn-icon">📸</span> 1: 단어 맞추기 (Үг Таах)
+                        <small>사진을 보고 단어 맞추기 / Зураг хараад үгийг нь гүйцээх</small>
+                    </button>
+                    <button class="btn btn-secondary" onclick="app.startGame(2)">
+                        <span class="btn-icon">⭐</span> 2: 스타 맞추기 (Од Таах)
+                        <small>이름 맞추기 / Кино эсвэл дуучны нэр гүйцээх</small>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТОГЛООМ 1: ЗУРАГ ХАРААД ҮГ ТААХ -->
+        <section id="game1-screen" class="screen hidden">
+            <div class="top-bar">
+                <button class="btn-icon-only text-dim" onclick="app.goHome()">&#8592; 뒤로 / Буцах</button>
+                <div class="level-indicator">레벨 / Үе <span id="g1-level">1</span></div>
+                <div class="timer" id="g1-timer">30s</div>
+            </div>
+            
+            <div class="game-content">
+                <div class="image-container">
+                    <img id="g1-image" src="" alt="Meme Image">
+                </div>
+                <div class="question-text" id="g1-hint">이것은 무엇입니까? / Энэ ямар үг вэ?</div>
+                
+                <div class="word-input-container" id="g1-inputs">
+                    <!-- Inputs injected by JS -->
+                </div>
+
+                <div class="feedback-message" id="g1-feedback"></div>
+            </div>
+        </section>
+
+        <!-- ТОГЛООМ 2: ОДДЫН НЭР ТААХ -->
+        <section id="game2-screen" class="screen hidden">
+            <div class="top-bar">
+                <button class="btn-icon-only text-dim" onclick="app.goHome()">&#8592; 뒤로 / Буцах</button>
+                <div class="level-indicator">레벨 / Үе <span id="g2-level">1</span></div>
+                <div class="lives">
+                    <span class="heart active">❤️</span>
+                    <span class="heart active">❤️</span>
+                    <span class="heart active">❤️</span>
+                </div>
+            </div>
+            
+            <div class="game-content">
+                <div class="image-container image-actor">
+                    <img id="g2-image" src="" alt="Actor/Singer">
+                </div>
+                <div class="category-badge" id="g2-category">Жүжигчин</div>
+                <div class="question-text" id="g2-hint">이름을 완성하세요 / Нэрийг гүйцээж бичнэ үү</div>
+                
+                <div class="word-input-container character-blanks" id="g2-inputs">
+                    <!-- Blanks injected by JS -->
+                </div>
+                
+                <div class="feedback-message" id="g2-feedback"></div>
+            </div>
+        </section>
+        
+        <!-- GAME OVER / WIN MODAL -->
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2 id="result-title">Цаг дууслаа!</h2>
+                <p id="result-message">Таны оноо: 0</p>
+                <button class="btn btn-primary mt-4" onclick="app.goHome()">Үндсэн цэс рүү буцах</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./app.js"></script>
+</body>
+</html>
